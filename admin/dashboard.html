@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="/findtailieu/assets/css/style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <a href="/findtailieu/index.html" class="logo">Find Tài Liệu</a>
+        <span>Admin Panel</span>
+    </div>
+    <div class="main-title">
+        QUẢN TRỊ BÀI ĐĂNG
+    </div>
+    <div class="subject-box" style="max-width: 700px; margin-bottom: 40px;">
+
+        <h2>Đăng bài mới</h2>
+
+        <input
+            id="title"
+            placeholder="Tiêu đề bài viết"
+            style="
+                width: 100%;
+                padding: 12px;
+                margin-bottom: 15px;
+                border-radius: 10px;
+                border: none;
+                font-size: 16px;
+            "
+        >
+
+        <textarea
+            id="content"
+            placeholder="Nội dung bài viết"
+            rows="6"
+            style="
+                width: 100%;
+                padding: 12px;
+                margin-bottom: 15px;
+                border-radius: 10px;
+                border: none;
+                font-size: 15px;
+                resize: vertical;
+            "
+        ></textarea>
+
+        <input
+            type="file"
+            id="image"
+            style="
+                margin-bottom: 15px;
+                color: #ffffff;
+            "
+        >
+
+        <button
+            onclick="addPost()"
+            style="
+                padding: 12px 25px;
+                background: #86baff;
+                border: none;
+                border-radius: 12px;
+                font-size: 16px;
+                font-weight: bold;
+                color: #2f3a7a;
+                cursor: pointer;
+            "
+        >
+            ĐĂNG BÀI
+        </button>
+    </div>
+    <div class="subject-box" style="max-width: 900px;">
+
+        <h2>Danh sách bài đăng</h2>
+
+        <div id="posts" style="margin-top: 20px;"></div>
+
+    </div>
+    <script src="/findtailieu/assets/js/admin.js"></script>
+<footer class="bottom-box">
+    Bài làm của tổ 1
+</footer>
+</body>
+</html>

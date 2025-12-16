@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="/findtailieu/assets/css/style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <a href="/findtailieu/index.html" class="logo">Find Tài Liệu</a>
+    </div>
+    <div class="main-title">
+        ADMIN LOGIN
+    </div>
+    <div class="subject-box" style="max-width: 400px; margin-top: 40px;">
+
+        <h2>Đăng nhập quản trị</h2>
+
+        <input
+            id="user"
+            type="text"
+            placeholder="Username"
+            style="
+                width: 100%;
+                padding: 10px;
+                margin-bottom: 15px;
+                border-radius: 8px;
+                border: none;
+                font-size: 15px;
+            "
+        >
+
+        <input
+            id="pass"
+            type="password"
+            placeholder="Password"
+            style="
+                width: 100%;
+                padding: 10px;
+                margin-bottom: 15px;
+                border-radius: 8px;
+                border: none;
+                font-size: 15px;
+            "
+        >
+
+        <button
+            onclick="login()"
+            style="
+                width: 100%;
+                padding: 10px;
+                background: #86baff;
+                border: none;
+                border-radius: 10px;
+                font-size: 16px;
+                font-weight: bold;
+                color: #2f3a7a;
+                cursor: pointer;
+            "
+        >
+            LOGIN
+        </button>
+
+        <p id="msg" style="color: #ffcccc; margin-top: 15px;"></p>
+    </div>
+    <script src="/findtailieu/assets/js/admin.js"></script>
+    <footer class="bottom-box">
+    Bài làm của tổ 1
+</footer>
+
+</body>
+</html>

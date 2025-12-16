@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chi tiết bài viết</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        margin-top: 50px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    #post-box {
+        border: 1px solid #ccc;
+        padding: 20px;
+        max-width: 800px;
+        width: 100%;
+        border-radius: 10px;
+        background-color: #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    #post-box img {
+        max-width: 100%;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+    #comment-box {
+        border: 1px solid #ccc;
+        padding: 20px;
+        max-width: 800px;
+        width: 100%;
+        border-radius: 10px;
+        background-color: #fff;
+        margin-top: 20px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    #comment-box input, 
+    #comment-box textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+    }
+
+    #comment-box button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        background-color: #4CAF50;
+        color: #fff;
+        cursor: pointer;
+    }
+
+    #comment-box button:hover {
+        background-color: #45a049;
+    }
+    #comments .comment-item {
+        padding: 5px 0;
+        border-bottom: 1px solid #eee;
+        color: #333;
+    }
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+    }
+
+    .top-bar {
+        padding: 15px;
+        background: #333;
+        display: flex;
+        align-items: center;
+    }
+
+    .top-bar .logo {
+        color: #fff;
+        text-decoration: none;
+        font-weight: bold;
+        margin-right: 20px;
+    }
+
+    #search {
+        flex: 1;
+        padding: 8px;
+        border-radius: 5px;
+        border: none;
+    }
+
+    .main-title {
+        text-align: center;
+        margin-top: 20px;
+        color: #333;
+    }
+
+    .subject-box {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
+
+    .subject-box h2 {
+        color: #444;
+        margin-bottom: 15px;
+    }
+
+    .post-item {
+        background-color: #fff;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+
+    .post-item:hover {
+        transform: translateY(-2px);
+    }
+
+    .post-item h3 {
+        margin: 0 0 10px 0;
+        color: #222;
+    }
+
+    .post-item p {
+        color: #555;
+        line-height: 1.6;
+    }
+
+    .post-item img {
+        max-width: 100%;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div id="post-box">
+        <h2 id="title"></h2>
+        <img id="image" alt="">
+        <p id="content"></p>
+    </div>
+    <div id="comment-box">
+        <h3>Bình luận</h3>
+        <div id="comments"></div>
+
+        <h3>Đăng bình luận</h3>
+        <input id="name" placeholder="Tên">
+        <textarea id="comment" placeholder="Viết bình luận..."></textarea>
+        <button onclick="send()">Gửi</button>
+    </div>
+</div>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id');
+
+    fetch(`/findtailieu/post.php?id=${id}&ajax=1`)
+    .then(res => res.json())
+    .then(data => {
+        if(data.error){
+            document.getElementById('post-box').innerHTML = `<p style="color:red">${data.error}</p>`;
+            return;
+        }
+
+        const post = data.post;
+        document.getElementById('title').textContent = post.title;
+        document.getElementById('content').textContent = post.content;
+
+        const imgEl = document.getElementById('image');
+        if(post.image){
+            imgEl.src = '/findtailieu/uploads/' + post.image;
+            imgEl.style.display = 'block';
+        } else {
+            imgEl.style.display = 'none';
+        }
+
+        // Hiển thị comment với class
+        const commentsDiv = document.getElementById('comments');
+        commentsDiv.innerHTML = '';
+        data.comments.forEach(cmt => {
+            const p = document.createElement('p');
+            p.classList.add('comment-item'); // thêm class để CSS áp dụng
+            p.innerHTML = `<b>${cmt.name}:</b> ${cmt.comment}`;
+            commentsDiv.appendChild(p);
+        });
+    });
+
+    function send(){
+        const name = document.getElementById('name').value;
+        const comment = document.getElementById('comment').value;
+        if(!name || !comment) return alert('Nhập đủ thông tin');
+
+        fetch(`/findtailieu/api/add_comment.php`, {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({post_id:id, name:name, comment:comment})
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.success){
+                const commentsDiv = document.getElementById('comments');
+                const p = document.createElement('p');
+                p.classList.add('comment-item'); // thêm class
+                p.innerHTML = `<b>${name}:</b> ${comment}`;
+                commentsDiv.prepend(p);
+                document.getElementById('name').value = '';
+                document.getElementById('comment').value = '';
+            } else {
+                alert('Gửi bình luận thất bại');
+            }
+        });
+    }
+</script>
+<footer class="bottom-box">
+    Bài làm của tổ 1
+</footer>
+</body>
+</html>
